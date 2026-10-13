@@ -1,61 +1,104 @@
 # Troubleshooting
 
-This page contains solutions to common EasyAlias problems.
+This page lists common EasyAlias problems and first checks.
 
 ## My Alias Does Not Work
 
-Check that:
+Open a new terminal first. Existing terminal sessions may not have loaded the updated shell file or PATH.
 
-1. The alias was saved correctly.
-2. EasyAlias shell integration is installed.
-3. You are using a supported shell.
-4. Your terminal session has loaded the latest configuration.
+On macOS:
 
-Try opening a new terminal session.
+```zsh
+source ~/.zshrc
+```
 
----
+On Linux:
 
-## My Automation Fails
+```bash
+source ~/.bashrc
+```
 
-Check the output of the failing step.
+or:
 
-Try running the command manually in your terminal.
+```zsh
+source ~/.zshrc
+```
 
-Common causes include:
+On Windows, open a new `cmd.exe` window and check:
 
-- Command not installed
-- Incorrect working directory
-- Missing permissions
-- Missing environment variables
-- Operating-system differences
+```cmd
+where myalias
+```
 
----
+## Check Generated Files
+
+macOS:
+
+```zsh
+cat ~/.easyalias/aliases.zsh
+```
+
+Linux:
+
+```bash
+cat ~/.easyalias/aliases.sh
+```
+
+Windows:
+
+```cmd
+dir "%USERPROFILE%\.easyalias\bin"
+type "%USERPROFILE%\.easyalias\bin\myalias.cmd"
+```
+
+## Shell Integration Is Missing
+
+macOS direct edition connects `~/.easyalias/aliases.zsh` to `.zshrc`, `.bash_profile`, and `.bashrc`.
+
+Linux connects `~/.easyalias/aliases.sh` to the detected startup file (`~/.bashrc` or `~/.zshrc`).
+
+Windows adds `%USERPROFILE%\.easyalias\bin` to the user PATH.
+
+## PowerShell Folder Jump Does Not Stay
+
+Windows aliases are `.cmd` files. They work naturally in `cmd.exe`. You can call them from PowerShell, but a folder-changing command changes the child `cmd.exe` process, not the parent PowerShell location.
+
+Use `cmd.exe` for folder-jump aliases.
+
+## Automation Fails
+
+Check the run output. Common causes:
+
+- command is not installed
+- wrong working directory
+- missing permissions
+- missing environment variables
+- platform-specific command syntax
+- a foreground step exits with a non-zero status, which stops later steps
+
+Commands in one automation run share one shell session, so `cd` and exported variables carry forward to later steps.
 
 ## Global Shortcut Does Not Work
 
+Global shortcuts only work while the desktop app is running.
+
 Check whether the shortcut is already used by:
 
-- macOS / Windows / Linux
-- Another application
-- Another EasyAlias automation
+- the operating system
+- another app
+- another EasyAlias automation
 
-Try assigning another shortcut.
+Try recording another shortcut. EasyAlias attempts OS registration before saving; rejected combinations are not stored.
 
----
+## Timed Automation Does Not Run
 
-## Scheduled Automation Does Not Run
+Check that the schedule is enabled and the machine is logged in. Native schedulers have session rules:
 
-Verify:
+- macOS uses `launchd` agents and runs while you are logged in and the Mac is awake.
+- Linux uses systemd user timers; enable lingering with `loginctl enable-linger $USER` if you need runs without an active login session.
+- Windows uses Task Scheduler.
 
-- The schedule is enabled
-- The configured time is correct
-- The required commands are available
-- EasyAlias has the necessary permissions
-- The native scheduler entry exists
-
-EasyAlias uses native operating system scheduling mechanisms.
-
----
+For sunrise/sunset schedules, verify the selected region and weekday selection.
 
 ## Still Having Problems?
 
@@ -65,11 +108,12 @@ https://github.com/hannesgnann-hub/easyalias/issues
 
 Please include:
 
-- Operating system
-- EasyAlias version
-- Shell
-- Expected behavior
-- Actual behavior
-- Relevant error output
+- operating system
+- EasyAlias version or source folder
+- GUI or TUI
+- shell or terminal
+- expected behavior
+- actual behavior
+- relevant output or screenshots
 
-Do not include passwords, API keys, tokens or other secrets.
+Do not include passwords, API keys, tokens, or other secrets.

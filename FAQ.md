@@ -2,99 +2,71 @@
 
 ## What is EasyAlias?
 
-EasyAlias is an open-source desktop application for managing terminal aliases and automating terminal workflows.
+EasyAlias is a local desktop app and TUI for managing terminal aliases and repeatable terminal workflows.
 
-It supports macOS, Windows and Linux.
+It stores structured data under `~/.easyalias` and generates the platform-specific files your terminal needs.
 
----
+## Which platforms are supported?
 
-## Why not just edit .zshrc or .bashrc?
+EasyAlias supports macOS, Windows, and Linux.
 
-You absolutely can.
+- macOS direct edition: aliases, automations, global shortcuts, timed automations, menu bar, start-at-login.
+- Mac App Store edition: sandboxed alias management only.
+- Windows: aliases as `.cmd` files, automations, global shortcuts, timed automations through Task Scheduler, system tray.
+- Linux: bash/zsh aliases, automations, global shortcuts, timed automations through systemd user timers, system tray.
 
-EasyAlias is not intended to replace manual shell configuration for users who prefer it.
+## Why not just edit `.zshrc`, `.bashrc`, or PATH manually?
 
-EasyAlias provides an additional management layer with features such as:
+You can. EasyAlias is for people who want a cleaner UI, safer import, generated platform files, backups, Trash, and repeatable automation workflows without hand-editing startup files every time.
 
-- GUI
-- TUI
-- Search
-- Groups
-- Favorites
-- Import
-- Recovery
-- Backups
-- Automations
-- Global hotkeys
-- Scheduling
-- Marketplace integration
+## Does EasyAlias upload my aliases?
 
-Some users prefer managing everything through dotfiles. Others prefer a visual interface.
+No. EasyAlias is focused on local files and local workflows. Backups are normal JSON files you choose to export.
 
-Both approaches are valid.
+## What files does EasyAlias manage?
 
----
+Common files include:
 
-## Why not just use shell scripts?
+```text
+~/.easyalias/config.json
+~/.easyalias/trash.json
+~/.easyalias/automations.json
+~/.easyalias/automations-trash.json
+~/.easyalias/timed-automations.json
+~/.easyalias/settings.json
+~/.easyalias/sun-location.json
+```
 
-Shell scripts are extremely powerful and EasyAlias does not attempt to replace them.
+macOS generates `~/.easyalias/aliases.zsh`, Linux generates `~/.easyalias/aliases.sh`, and Windows generates `.cmd` files under `~\.easyalias\bin`.
 
-EasyAlias focuses on making repetitive terminal workflows easier to create, organize, trigger and share.
+## Can EasyAlias import my existing aliases?
 
-You can also use existing scripts as part of your workflows.
+Yes. The direct editions scan conservatively and never execute shell files during detection.
 
----
+- macOS scans safe single-line aliases in `.zshrc`, `.bash_profile`, and `.bashrc`.
+- Linux scans safe single-line aliases in the detected `.bashrc` or `.zshrc`.
+- Windows scans simple `.cmd` and `.bat` files in user-owned PATH folders.
+
+Complex, multiline, repeated, malformed, or location-dependent definitions are skipped instead of guessed.
+
+## Does EasyAlias work when the window is closed?
+
+The direct desktop editions hide to the menu bar or system tray when the window is closed. This keeps the app process available for global shortcuts.
+
+Timed automations are registered with the operating system scheduler and can run while EasyAlias itself is closed, subject to the operating system's login/session rules.
+
+## Can I share aliases and automations?
+
+Yes. You can export selected aliases or automations as JSON backups. Compatible Marketplace packages can also contain aliases and automations.
+
+Marketplace: https://market.easyalias.org
+
+## Can I use the TUI without the desktop app?
+
+Yes. The TUI is standalone. It uses the same `~/.easyalias` data files, so you can use it by itself or alongside the desktop app.
 
 ## Is EasyAlias open source?
 
 Yes.
 
-Source code:
-
-https://github.com/hannesgnann-hub/easyalias
-
----
-
-## Is EasyAlias free?
-
-EasyAlias is available as a free and open-source project.
-
----
-
-## Which operating systems are supported?
-
-EasyAlias supports:
-
-- macOS
-- Windows
-- Linux
-
-Some functionality may differ depending on the operating system.
-
----
-
-## Does EasyAlias work when the window is closed?
-
-Certain functionality can continue to work while the main window is closed.
-
-Scheduled automations use native operating system scheduling mechanisms.
-
----
-
-## Can I share my automations?
-
-Yes.
-
-The EasyAlias Marketplace is designed for discovering and sharing workflows:
-
-https://market.easyalias.org
-
----
-
-## Can I contribute?
-
-Yes!
-
-See:
-
-[Contributing](Contributing)
+GitHub: https://github.com/hannesgnann-hub/easyalias

@@ -2,33 +2,35 @@
 
 Welcome to the official documentation for **EasyAlias**.
 
-EasyAlias is a free and open-source desktop application for managing terminal aliases and automating terminal workflows on **macOS, Windows and Linux**.
+EasyAlias is a free and open-source desktop app and terminal UI for managing local terminal aliases and repeatable terminal workflows on **macOS, Windows, and Linux**.
 
-Instead of manually maintaining aliases, scripts and repetitive terminal commands, EasyAlias provides a graphical interface and TUI for organizing and running your workflows.
+Instead of editing shell files, PATH folders, scripts, or notes by hand, EasyAlias stores your shortcuts in structured files and generates the platform-specific terminal integration for you.
 
-## What can EasyAlias do?
+## What EasyAlias Can Do
 
-- Create and manage terminal aliases
-- Import existing aliases
-- Build multi-step terminal automations
-- Run commands in a shared shell session
-- Trigger automations with global keyboard shortcuts
-- Schedule automations
-- Run automations even when EasyAlias is closed
-- Organize aliases and automations with favorites and groups
-- Search and filter your workflows
-- Recover deleted items
-- Create portable JSON backups
-- Discover and share workflows through the EasyAlias Marketplace
-- Use either the GUI or TUI
+- Create, edit, favorite, search, filter, and delete terminal aliases.
+- Import existing safe aliases or command files from your system.
+- Browse built-in alias suggestions and add one with a click or key.
+- Export and restore selected aliases or automations as portable JSON backups.
+- Recover deleted aliases and automations from a 30-day Trash.
+- Build multi-step automations with command and wait steps.
+- Run automation steps in one shared shell session.
+- Schedule automations by fixed time, sunrise, or sunset.
+- Trigger automations with global keyboard shortcuts while the desktop app is running.
+- Keep running from the menu bar or system tray after the window is closed.
+- Use the GUI or the standalone TUI against the same `~/.easyalias` data.
+- Import compatible Marketplace packages from `*.easyaliaspack.json` files.
+
+The sandboxed Mac App Store edition focuses on alias management. It intentionally omits automations, schedules, global shortcuts, menu-bar controls, and start-at-login because of App Sandbox restrictions.
 
 ## Quick Start
 
 1. [Install EasyAlias](Installation)
 2. [Create your first alias](Getting-Started)
-3. [Create your first automation](Automations)
-4. [Assign a global hotkey](Global-Hotkeys)
-5. [Schedule an automation](Timed-Automations)
+3. [Manage aliases](Alias-Management)
+4. [Create an automation](Automations)
+5. [Assign a global hotkey](Global-Hotkeys)
+6. [Schedule an automation](Timed-Automations)
 
 ## Documentation
 
@@ -37,6 +39,7 @@ Instead of manually maintaining aliases, scripts and repetitive terminal command
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
 - [Alias Management](Alias-Management)
+- [GUI and TUI](GUI-and-TUI)
 
 ### Automation
 
@@ -45,9 +48,8 @@ Instead of manually maintaining aliases, scripts and repetitive terminal command
 - [Timed Automations](Timed-Automations)
 - [Automation Examples](Automation-Examples)
 
-### EasyAlias
+### Features
 
-- [GUI and TUI](GUI-and-TUI)
 - [Backup and Restore](Backup-and-Restore)
 - [Settings](Settings)
 - [Marketplace](Marketplace)
@@ -66,4 +68,6 @@ GitHub: https://github.com/hannesgnann-hub/easyalias
 
 Marketplace: https://market.easyalias.org
 
-If EasyAlias saves you time, consider giving the project a ⭐ on GitHub.
+Reddit: https://www.reddit.com/r/easyalias/
+
+Support: https://github.com/sponsors/hannesgnann-hub

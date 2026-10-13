@@ -14,9 +14,10 @@ You can help by:
 - Suggesting features
 - Improving documentation
 - Testing releases
-- Creating Marketplace workflows
+- Creating and testing Marketplace packages
 - Fixing issues
 - Improving platform support
+- Testing GUI and TUI behavior on macOS, Windows, and Linux
 - Submitting pull requests
 
 ---
@@ -29,7 +30,8 @@ When opening an issue, include:
 
 - Operating system
 - EasyAlias version
-- Shell
+- GUI or TUI
+- Shell or terminal
 - Steps to reproduce
 - Expected behavior
 - Actual behavior
@@ -60,6 +62,12 @@ Before working on large changes, consider opening an issue first.
 This allows the idea and implementation approach to be discussed before significant development work is done.
 
 Keep pull requests focused and explain what the change does.
+
+Useful source folders:
+
+- `mac_src/`, `windows_src/`, `linux_src/` for the desktop apps
+- `mac_tui/`, `windows_tui/`, `linux_tui/` for the terminal UIs
+- `docs/assets/current/` for current screenshots
 
 ---
 

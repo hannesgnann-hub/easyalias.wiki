@@ -5,6 +5,7 @@
 - [Installation](Installation)
 - [Getting Started](Getting-Started)
 - [Alias Management](Alias-Management)
+- [GUI & TUI](GUI-and-TUI)
 
 **Automation**
 - [Automations](Automations)
@@ -13,10 +14,9 @@
 - [Automation Examples](Automation-Examples)
 
 **Features**
-- [Marketplace](Marketplace)
-- [GUI & TUI](GUI-and-TUI)
 - [Backup & Restore](Backup-and-Restore)
 - [Settings](Settings)
+- [Marketplace](Marketplace)
 
 **Help**
 - [FAQ](FAQ)
@@ -25,6 +25,4 @@
 
 ---
 
-[Website](https://easyalias.org) · [GitHub](https://github.com/hannesgnann-hub/easyalias) · [Marketplace](https://market.easyalias.org)
-
-⭐ Like EasyAlias? Give it a star on GitHub!
+[Website](https://easyalias.org) | [GitHub](https://github.com/hannesgnann-hub/easyalias) | [Marketplace](https://market.easyalias.org)
